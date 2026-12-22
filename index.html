@@ -1,43 +1,465 @@
-﻿<!doctype html>
-<html lang="sr-Latn">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Politika privatnosti – Pčelarski kalendar</title>
+<!doctype html>
+<html lang="sr-Latn"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>Pčelarski kalendar · Privatnost · 1.0.16</title>
 <style>
-body{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;max-width:820px;margin:40px auto;padding:0 20px;line-height:1.65;color:#222}
-h1,h2{line-height:1.25} .muted{color:#666} a{color:#0b57d0}
-</style>
-</head>
-<body>
-<h1>Politika privatnosti – Pčelarski kalendar</h1>
-<p class="muted">Poslednje ažuriranje: 18. septembar 2026.</p>
+*{box-sizing:border-box}
+html{color:#153737;background:#fbfaf5;font:100%/1.65 system-ui,sans-serif}
+body{margin:0 auto;max-width:55rem;padding:0 clamp(1rem,4.2vw,3rem) 3rem;overflow-wrap:anywhere}
+a{color:#075852;text-underline-offset:.22em;text-decoration-thickness:.08em}
+a:hover{color:#842e00}a:focus-visible{outline:.18rem solid #ac5403;outline-offset:.19rem}
+header,nav,footer{display:flex;flex-wrap:wrap;align-items:center}
+header{padding:1.45rem 0 1.25rem;gap:.65rem;font-weight:710;font-size:1.13rem;line-height:1.25}
+header small{font-size:.8rem;margin-left:auto;letter-spacing:.06em;font-variant-numeric:tabular-nums}
+nav{border-block:1px solid #b9c9be;gap:.16rem;padding:.4rem 0}
+nav a{font-size:.93rem;font-weight:580;text-decoration:none;padding:.62rem .65rem;border-radius:.25rem}
+nav a:hover{background:#f6eabc}
+article{padding-top:2.1rem;scroll-margin-top:14rem}
+h1,h2{font-family:Georgia,"Times New Roman",serif;font-weight:600;letter-spacing:-.025em;text-wrap:balance}
+h1{font-size:clamp(2.2rem,6vw,3.4rem);line-height:1.04;margin:0}
+h2{font-size:clamp(1.4rem,4vw,1.78rem);line-height:1.18;margin:0 0 .62rem}
+p{font-size:1.05rem;margin:.72em 0}
+.meta{font-size:.89rem;color:#765019;font-weight:580;margin:.7rem 0 1.45rem}
+.lead{font-size:clamp(1.08rem,2.3vw,1.2rem);line-height:1.57}
+section{margin-top:2.2rem;scroll-margin-top:1rem}
+.request{padding:1.25rem clamp(1rem,4vw,1.65rem);background:#faf0d4;border-left:.26rem solid #c17607;margin-top:1.8rem}
+.request p:last-child{margin-bottom:0}
+footer{gap:.75rem 1.35rem;margin-top:2.3rem;border-top:1px solid #b9c9be;padding-top:1.25rem;font-weight:570}
+@supports selector(article:has(:target)){
+ article{display:none}
+ article:target,article:has(:target),main:not(:has(:target)) #sr-Latn{display:block}
+ body:has(#sr-Latn:target,#delete-sr-Latn:target) nav [hreflang="sr-Latn"],body:not(:has(main :target)) nav [hreflang="sr-Latn"]{background:#164a42;color:#fff}
+body:has(#sr-Latn:target,#delete-sr-Latn:target) nav [hreflang="sr-Latn"]{background:#164a42;color:#fff}
+body:has(#sr-Cyrl:target,#delete-sr-Cyrl:target) nav [hreflang="sr-Cyrl"]{background:#164a42;color:#fff}
+body:has(#en:target,#delete-en:target) nav [hreflang="en"]{background:#164a42;color:#fff}
+body:has(#de:target,#delete-de:target) nav [hreflang="de"]{background:#164a42;color:#fff}
+body:has(#ru:target,#delete-ru:target) nav [hreflang="ru"]{background:#164a42;color:#fff}
+body:has(#it:target,#delete-it:target) nav [hreflang="it"]{background:#164a42;color:#fff}
 
-<p>Aplikacija <strong>Pčelarski kalendar</strong> namenjena je organizaciji pčelarskih aktivnosti, podsetnika i evidencije koju korisnik unosi u aplikaciju.</p>
+}
+@media print{html{color:black;background:white}body{max-width:none;padding:0}nav,footer{display:none}
+h1,h2{break-after:avoid}p{font-size:11.5pt;line-height:1.48}.request{break-inside:avoid}}
 
-<h2>Podaci koje aplikacija obrađuje</h2>
-<p>Aplikacija ne zahteva kreiranje korisničkog naloga i od korisnika ne traži ime, adresu, broj telefona niti druge identifikacione podatke za osnovno korišćenje.</p>
-<p>Podaci koje korisnik unese u aplikaciju, kao što su podsetnici, beleške i podaci vezani za košnice ili pčelarske aktivnosti, čuvaju se lokalno na uređaju korisnika, osim ako neka buduća funkcija izričito ne navede drugačije.</p>
+.to-delete,.request-mail,.play-subscription{display:inline-flex;min-height:2.85rem;align-items:center;max-width:100%;font-weight:670;line-height:1.38;padding:.66rem .9rem;border-radius:.5rem;gap:.7rem}
+.to-delete{border:1px solid #43746a;background:#e4f1ed;text-decoration:none;margin-bottom:.6rem}
+.to-delete span:last-child{font-size:1.2rem}
+.to-delete:hover{background:#cce3db;color:#143c34}
+article{scroll-margin-top:0}
+.request{scroll-margin-top:.65rem;border-radius:.4rem}
+.request:target{outline:2px solid #9d620f;outline-offset:.12rem}
+.request .mail-hint{font-size:.98rem;line-height:1.45;margin:.65rem 0}
+.request-mail{display:flex;justify-content:center;text-align:center;width:fit-content;background:#164a42;color:#fff;text-decoration:none}
+.request-mail:hover{background:#0a362e;color:#fff;text-decoration:underline}
+.request .mailbox{font-weight:610;user-select:all;-webkit-user-select:all}
+.request .play-subscription{border:1px solid #356a61;margin-top:.15rem}
+@media(max-width:33rem){header{padding:.95rem 0}header small{margin-left:0}
+  nav{gap:.15rem}nav a{padding:.59rem .49rem;min-height:2.78rem}
+  article{padding-top:1.1rem}.meta{margin-bottom:.85rem}
+  .request{padding:1rem .9rem}.to-delete,.request-mail,.play-subscription{width:100%;justify-content:space-between}
+  .request-mail,.play-subscription{justify-content:center}
+  .request p{line-height:1.54}}
+@media print{.request-mail,.to-delete,.mail-hint,.play-subscription{display:none}}
 
-<h2>Obaveštenja</h2>
-<p>Aplikacija može tražiti dozvolu za slanje obaveštenja kako bi prikazivala podsetnike koje je korisnik uključio ili napravio. Dozvola za obaveštenja može se isključiti u podešavanjima Android uređaja.</p>
-
-<h2>Plaćanja</h2>
-<p>Ako su dostupne PRO pretplate ili kupovine preko Google Play-a, obradu plaćanja vrši Google Play. Programer aplikacije ne prima niti čuva pune podatke o platnoj kartici korisnika.</p>
-
-<h2>Deljenje i prodaja podataka</h2>
-<p>Programer aplikacije ne prodaje lične podatke korisnika. Podaci koje korisnik unosi u aplikaciju ne dele se sa trećim licima radi oglašavanja.</p>
-
-<h2>Google Play i Android</h2>
-<p>Google Play i Android mogu samostalno obrađivati određene tehničke, dijagnostičke ili podatke o kupovinama u skladu sa Google pravilima privatnosti. Ta obrada nije pod kontrolom aplikacije Pčelarski kalendar.</p>
-
-<h2>Bezbednost</h2>
-<p>Preduzimamo razumne mere da funkcije aplikacije budu dizajnirane tako da nepotrebno ne prikupljaju lične podatke. Korisnik je odgovoran za zaštitu svog uređaja i rezervne kopije podataka koje čuva lokalno.</p>
-
-<h2>Promene politike privatnosti</h2>
-<p>Ova politika može biti ažurirana kada se funkcionalnosti aplikacije promene. Datum poslednjeg ažuriranja biće naveden na vrhu ove stranice.</p>
-
-<h2>Kontakt</h2>
-<p>Za pitanja u vezi sa privatnošću i aplikacijom možete se obratiti na: <a href="mailto:gorbashell@gmail.com">gorbashell@gmail.com</a>.</p>
-</body>
-</html>
+.mail-actions{display:flex;gap:.7rem;flex-wrap:wrap;margin:1rem 0}
+.mail-actions a:last-child{background:#fff;color:#15443b;border:1px solid #1c544b}
+.mail-actions a:last-child:hover{background:#e9f4eb}
+.warning{font-weight:560;color:#633414}
+.request .app-id{font-size:.9rem;letter-spacing:.03em;margin:0 0 .65rem}
+.request h2{margin-block:0 .9rem}
+.request{scroll-margin-top:.35rem}
+@media(max-width:37rem){.mail-actions a{width:100%}}
+</style></head><body>
+<header><svg aria-hidden="true" width="33" height="38" viewBox="0 0 36 40">
+<path fill="#edb13c" d="M18 0l17 10v20L18 40 1 30V10Z"/>
+<path fill="none" stroke="#203e34" stroke-width="1.9" d="M18 12c-10-10-14 5-2 5h4c12 0 8-15-2-5zm-6 6c0 8 2 11 6 14 4-3 6-6 6-14M12 22h12m-11 4h10"/>
+</svg>Pčelarski kalendar<small>1.0.16</small></header>
+<nav aria-label="Jezik / Language">
+<a href="#sr-Latn" hreflang="sr-Latn" lang="sr-Latn">Srpski · latinica</a>
+<a href="#sr-Cyrl" hreflang="sr-Cyrl" lang="sr-Cyrl">Српски · ћирилица</a>
+<a href="#en" hreflang="en" lang="en">English</a>
+<a href="#de" hreflang="de" lang="de">Deutsch</a>
+<a href="#ru" hreflang="ru" lang="ru">Русский</a>
+<a href="#it" hreflang="it" lang="it">Italiano</a>
+</nav><main>
+<article id="sr-Latn" lang="sr-Latn">
+<h1>Politika privatnosti</h1>
+<p class="meta">1.0.16 · 22. decembar 2026.</p>
+<a class="to-delete" href="#delete-sr-Latn"><span>Brisanje naloga i podataka</span><span aria-hidden="true">↓</span></a>
+<p class="lead">Izdavač aplikacije Pčelarski kalendar je gorbashell. Osnovni kalendar i probni pristup biblioteci možete da koristite bez otvaranja naloga u aplikaciji. Proba traje 14 dana, bez kartice i automatske naplate. Po isteku možete sami da izaberete pretplatu.</p>
+<section class="request" tabindex="-1" id="delete-sr-Latn">
+<p class="app-id"><strong>Pčelarski kalendar</strong> · gorbashell</p>
+<h2>Brisanje naloga i podataka</h2>
+<p class="mail-hint">Ova dva dugmeta samo pripremaju poruku. Izaberite jedno, pregledajte tekst i pošaljite ga iz svoje aplikacije za e-poštu.</p>
+<div class="mail-actions">
+<a class="request-mail" href="mailto:gorbashell@gmail.com?subject=P%C4%8Delarski%20kalendar%20%C2%B7%20Brisanje%20naloga%20i%20podataka&amp;body=Molim%20da%20izbri%C5%A1ete%20moj%20nalog%20u%20aplikaciji%20P%C4%8Delarski%20kalendar%20i%20podatke%20povezane%20s%20njim.">Nalog i povezani podaci</a>
+<a class="request-mail" href="mailto:gorbashell@gmail.com?subject=P%C4%8Delarski%20kalendar%20%C2%B7%20Brisanje%20naloga%20i%20podataka%20%C2%B7%20Podaci%20bez%20naloga&amp;body=Molim%20da%20proverite%20mogu%C4%87nost%20brisanja%20mojih%20podataka%20o%20registraciji%20i%20probi%20u%20aplikaciji%20P%C4%8Delarski%20kalendar.%20Koristim%20aplikaciju%20bez%20naloga.">Podaci bez naloga</a>
+</div>
+<p>Ako dugme ne radi, pišite na <span class="mailbox" dir="ltr">gorbashell@gmail.com</span>. Navedite naziv aplikacije i šta želite da izbrišete. Možete nam pisati i posle deinstalacije. Nije potrebno da ponovo instalirate aplikaciju niti da bilo šta kupite.</p>
+<p class="warning">Ne šaljite lozinku, kod za prijavu, token, ključ, lični dokument, broj kartice, priznanicu ili rezervnu kopiju.</p>
+<p>Izdavač pregleda zahtev. Pre brisanja treba pouzdano povezati zahtev sa vašim podacima. Adresa pošiljaoca sama nije dovoljna. Ako ste samo koristili probu, vaš imejl nije oznaka Android profila i možda nećemo moći da pronađemo odgovarajući zapis. Slanje poruke ne briše podatke automatski.</p>
+<p>Zahtev može obuhvatiti vezu sa nalogom, registraciju i povezane serverske zapise. Uklanjanje veze može uticati na obnovu PRO pristupa. Neke zapise možemo zadržati iz razloga opisanih u odeljku o čuvanju podataka. Brisanje naloga u aplikaciji ne briše Google nalog i ne otkazuje pretplatu.</p>
+<a class="play-subscription" rel="noreferrer" href="https://play.google.com/store/account/subscriptions">Upravljanje pretplatom · Google Play</a>
+</section>
+<section>
+<h2>Podaci na telefonu</h2>
+<p>Beleške, zadaci, podaci o pčelinjaku, fenološka zapažanja i podsetnici ostaju na telefonu. Obaveštenja o podsetnicima možete isključiti u podešavanjima sistema Android. Ručnim izvozom nastaje nešifrovana JSON datoteka. Čuvajte je na bezbednom mestu. Lokalnim podacima i kopijama na odabranom odredištu upravljate sami. Brisanje na serveru ih ne uklanja.</p>
+</section>
+<section>
+<h2>Registracija i zaštita od zloupotrebe</h2>
+<p>Kada ima internet vezu, aplikacija automatski registruje instalaciju na našem serveru. Šalje javni ključ, dokaz o posedovanju ključa i tehničke identifikatore. Ako registracija ne uspe, aplikacija može ponovo da je zatraži.</p>
+<p>Google Play Integrity proverava aplikaciju, uređaj i licencu. Google obrađuje podatke o zahtevu, paketu, verziji, sertifikatu, licenci i integritetu uređaja. Naš server proverava rezultat radi sprečavanja zloupotrebe.</p>
+</section>
+<section>
+<h2>Probni pristup biblioteci</h2>
+<p>Za jednokratnu probu aplikacija šalje otisak izveden iz oznake ANDROID_ID i naziva paketa. Server pomoću tajnog ključa izvodi oznaku profila i čuva je uz vezu sa instalacijom i vreme aktivacije. Tako možemo da prepoznamo isti Android profil.</p>
+<p>Proba počinje prvom uspešnom aktivacijom novog mehanizma na serveru. Ranije vreme bez pristupa se ne oduzima. Ponovna instalacija na istom profilu obično zadržava prvobitni rok. Fabričko resetovanje ili drugi telefon mogu promeniti oznaku. Telefon čuva potpisanu dozvolu i zaštićeni zapis vremena za čitanje bez interneta. Posle ponovnog pokretanja može zatrebati veza radi provere vremena.</p>
+</section>
+<section>
+<h2>Kupovina i obnova PRO pristupa</h2>
+<p>Za kupovinu ili obnovu pristupa možete da se prijavite preko Google naloga. Naš server proverava Google token identiteta. On može sadržati ime, adresu e-pošte i URL slike profila. Ta polja obrađujemo u memoriji samo tokom zahteva. Čuvamo izvedenu oznaku naloga, koja se može povezati sa instalacijom i pre završetka kupovine.</p>
+<p>Google Play dobija prikrivenu oznaku naloga radi povezivanja kupovine i sprečavanja prevara. Google Play obrađuje plaćanje. Mi ne dobijamo broj kartice. Aplikacija automatski proverava postojeće kupovine. Naš server šalje Google Play prodavnici token kupovine radi potvrde i periodične provere pretplate, a pri potvrdi i oznaku proizvoda.</p>
+<p>Čuvamo proizvod, potvrdu kupovine, status, rok, vezu sa uređajem i istoriju provera. Token za periodične provere čuvamo šifrovano. Istek besplatne probe ne utiče na plaćena prava. Kada je potvrda kupovine konačno evidentirana ili odbijena, server uklanja šifrovanu kopiju tokena iz zapisa o potvrđivanju. Zasebna šifrovana kopija za periodične provere pretplate može ostati i kada su provere obustavljene.</p>
+</section>
+<section>
+<h2>Bezbednost i primaoci</h2>
+<p>Aplikacija se povezuje sa serverom preko HTTPS veze. Broj zahteva ograničavamo pomoću IP adrese ili IPv6 prefiksa i proverenih identifikatora u memoriji. Za zaštitu usluge i otkrivanje grešaka beležimo vrstu zahteva, vreme, trajanje, status, tehničku oznaku i kod greške. Pri ograničavanju broja zahteva server računa zahteve u poslednjih 60 sekundi. Neaktivne oznake uklanja iz memorije pri narednom čišćenju. Ovo vreme ne određuje koliko dugo čuvamo dnevnike.</p>
+</section>
+<section>
+<h2>Ko učestvuje u obradi</h2>
+<p>DigitalOcean obezbeđuje server za aplikaciju, bazu i serversku kopiju. Google pruža usluge prijave, Play Integrity, kupovine i provere pretplata. Google obrađuje i prepisku u sandučetu podrške preko usluge Gmail.</p>
+<p>GitHub Pages prikazuje ovu stranicu i pri otvaranju prima vašu IP adresu i podatke pregledača. Izdavač može koristiti ChatGPT kompanije OpenAI za pregled relevantnih poruka podrške i pripremu odgovora. Tada se sadržaj poruke i podaci pošiljaoca mogu obrađivati i u toj usluzi.</p>
+<p>Obrada je moguća i izvan vaše države. Ne prodajemo podatke i ne šaljemo ih oglašivačima. Spoljni sajt na ChatGPT Sites, povezan sa ekrana greške stare testne verzije 1.0.3, pri poseti može primiti IP adresu i podatke pregledača.</p>
+</section>
+<section>
+<h2>Čuvanje podataka</h2>
+<p>Istek probnih 14 dana ne briše evidenciju o dodeli. Oznaku profila i vreme aktivacije čuvamo radi sprečavanja ponovne dodele. Registracija i veza sa nalogom mogu ostati i kada odustanete od kupovine. Evidencija provera pretplate ostaje povezana sa kupovinom. Ti zapisi se ne brišu automatski istekom prava ili uklanjanjem aplikacije.</p>
+<p>Jednokratna provera registracije podrazumevano važi 60 sekundi. Server uklanja iskorišćeni zapis. Istek neiskorišćene provere ne znači da je zapis odmah uklonjen.</p>
+<p>Server aplikacije i baza trenutno čuvaju po najviše tri datoteke dnevnika sa ograničenjem od 10 MB po datoteci. Vreme čuvanja zavisi od obima zapisa. Ovo ograničenje ne pokriva sve mrežne zapise i rezervne kopije. Šifrovane rezervne kopije baze na serveru i na zasebnoj radnoj stanici služe za oporavak usluge. Mogu sadržati ranije stanje podataka. Izmena podataka na serveru ne ažurira već napravljene kopije.</p>
+<p>Nema potvrđenog krajnjeg roka brisanja registracija, evidencije probe, zapisa o kupovini i proverama, mrežnih dnevnika, rezervnih kopija i prepiske podrške. Bez posebnog postupka brisanja ovi podaci mogu ostati sačuvani neograničeno dugo. Kod rešavanja zahteva potrebno je utvrditi šta je još neophodno za zaštitu plaćenih prava, sprečavanje zloupotrebe ili rešavanje spora.</p>
+</section>
+<section>
+<h2>Kontakt i prava</h2>
+<p>Radi pristupa podacima, ispravke ili drugih pitanja o privatnosti pišite na <a href="mailto:gorbashell@gmail.com?subject=P%C4%8Delarski%20kalendar%20%C2%B7%20Politika%20privatnosti">gorbashell@gmail.com</a>. Za obradu zahteva koristimo adresu pošiljaoca i sadržaj poruke. U skladu sa važećim propisima možete se obratiti nadležnom organu za zaštitu podataka. Odgovor na zahtev treba da sadrži rok obrade, koje podatke uklanjamo i koliko dugo i iz kog razloga zadržavamo eventualne izuzetke.</p>
+</section><footer>
+<a rel="noreferrer" href="https://play.google.com/store/account/subscriptions">Upravljanje pretplatom</a>
+<a rel="noreferrer" href="https://policies.google.com/privacy?hl=sr">Google politika privatnosti</a>
+<a href="#sr-Latn">Nazad na vrh ↑</a></footer></article>
+<article id="sr-Cyrl" lang="sr-Cyrl">
+<h1>Политика приватности</h1>
+<p class="meta">1.0.16 · 22. децембар 2026.</p>
+<a class="to-delete" href="#delete-sr-Cyrl"><span>Брисање налога и података</span><span aria-hidden="true">↓</span></a>
+<p class="lead">Издавач апликације Пчеларски календар (Pčelarski kalendar) је gorbashell. Основни календар и пробни приступ библиотеци можете да користите без отварања налога у апликацији. Проба траје 14 дана, без картице и аутоматске наплате. По истеку можете сами да изаберете претплату.</p>
+<section class="request" tabindex="-1" id="delete-sr-Cyrl">
+<p class="app-id"><strong>Pčelarski kalendar</strong> · gorbashell</p>
+<h2>Брисање налога и података</h2>
+<p class="mail-hint">Ова два дугмета само припремају поруку. Изаберите једно, прегледајте текст и пошаљите га из своје апликације за е-пошту.</p>
+<div class="mail-actions">
+<a class="request-mail" href="mailto:gorbashell@gmail.com?subject=P%C4%8Delarski%20kalendar%20%C2%B7%20%D0%91%D1%80%D0%B8%D1%81%D0%B0%D1%9A%D0%B5%20%D0%BD%D0%B0%D0%BB%D0%BE%D0%B3%D0%B0%20%D0%B8%20%D0%BF%D0%BE%D0%B4%D0%B0%D1%82%D0%B0%D0%BA%D0%B0&amp;body=%D0%9C%D0%BE%D0%BB%D0%B8%D0%BC%20%D0%B4%D0%B0%20%D0%B8%D0%B7%D0%B1%D1%80%D0%B8%D1%88%D0%B5%D1%82%D0%B5%20%D0%BC%D0%BE%D1%98%20%D0%BD%D0%B0%D0%BB%D0%BE%D0%B3%20%D1%83%20%D0%B0%D0%BF%D0%BB%D0%B8%D0%BA%D0%B0%D1%86%D0%B8%D1%98%D0%B8%20%D0%9F%D1%87%D0%B5%D0%BB%D0%B0%D1%80%D1%81%D0%BA%D0%B8%20%D0%BA%D0%B0%D0%BB%D0%B5%D0%BD%D0%B4%D0%B0%D1%80%20%D0%B8%20%D0%BF%D0%BE%D0%B4%D0%B0%D1%82%D0%BA%D0%B5%20%D0%BF%D0%BE%D0%B2%D0%B5%D0%B7%D0%B0%D0%BD%D0%B5%20%D1%81%20%D1%9A%D0%B8%D0%BC.">Налог и повезани подаци</a>
+<a class="request-mail" href="mailto:gorbashell@gmail.com?subject=P%C4%8Delarski%20kalendar%20%C2%B7%20%D0%91%D1%80%D0%B8%D1%81%D0%B0%D1%9A%D0%B5%20%D0%BD%D0%B0%D0%BB%D0%BE%D0%B3%D0%B0%20%D0%B8%20%D0%BF%D0%BE%D0%B4%D0%B0%D1%82%D0%B0%D0%BA%D0%B0%20%C2%B7%20%D0%9F%D0%BE%D0%B4%D0%B0%D1%86%D0%B8%20%D0%B1%D0%B5%D0%B7%20%D0%BD%D0%B0%D0%BB%D0%BE%D0%B3%D0%B0&amp;body=%D0%9C%D0%BE%D0%BB%D0%B8%D0%BC%20%D0%B4%D0%B0%20%D0%BF%D1%80%D0%BE%D0%B2%D0%B5%D1%80%D0%B8%D1%82%D0%B5%20%D0%BC%D0%BE%D0%B3%D1%83%D1%9B%D0%BD%D0%BE%D1%81%D1%82%20%D0%B1%D1%80%D0%B8%D1%81%D0%B0%D1%9A%D0%B0%20%D0%BC%D0%BE%D1%98%D0%B8%D1%85%20%D0%BF%D0%BE%D0%B4%D0%B0%D1%82%D0%B0%D0%BA%D0%B0%20%D0%BE%20%D1%80%D0%B5%D0%B3%D0%B8%D1%81%D1%82%D1%80%D0%B0%D1%86%D0%B8%D1%98%D0%B8%20%D0%B8%20%D0%BF%D1%80%D0%BE%D0%B1%D0%B8%20%D1%83%20%D0%B0%D0%BF%D0%BB%D0%B8%D0%BA%D0%B0%D1%86%D0%B8%D1%98%D0%B8%20%D0%9F%D1%87%D0%B5%D0%BB%D0%B0%D1%80%D1%81%D0%BA%D0%B8%20%D0%BA%D0%B0%D0%BB%D0%B5%D0%BD%D0%B4%D0%B0%D1%80.%20%D0%9A%D0%BE%D1%80%D0%B8%D1%81%D1%82%D0%B8%D0%BC%20%D0%B0%D0%BF%D0%BB%D0%B8%D0%BA%D0%B0%D1%86%D0%B8%D1%98%D1%83%20%D0%B1%D0%B5%D0%B7%20%D0%BD%D0%B0%D0%BB%D0%BE%D0%B3%D0%B0.">Подаци без налога</a>
+</div>
+<p>Ако дугме не ради, пишите на <span class="mailbox" dir="ltr">gorbashell@gmail.com</span>. Наведите назив апликације и шта желите да избришете. Можете нам писати и после деинсталације. Није потребно да поново инсталирате апликацију нити да било шта купите.</p>
+<p class="warning">Не шаљите лозинку, код за пријаву, токен, кључ, лични документ, број картице, признаницу или резервну копију.</p>
+<p>Издавач прегледа захтев. Пре брисања треба поуздано повезати захтев са вашим подацима. Адреса пошиљаоца сама није довољна. Ако сте само користили пробу, ваш имејл није ознака Android профила и можда нећемо моћи да пронађемо одговарајући запис. Слање поруке не брише податке аутоматски.</p>
+<p>Захтев може обухватити везу са налогом, регистрацију и повезане серверске записе. Уклањање везе може утицати на обнову PRO приступа. Неке записе можемо задржати из разлога описаних у одељку о чувању података. Брисање налога у апликацији не брише Google налог и не отказује претплату.</p>
+<a class="play-subscription" rel="noreferrer" href="https://play.google.com/store/account/subscriptions">Управљање претплатом · Google Play</a>
+</section>
+<section>
+<h2>Подаци на телефону</h2>
+<p>Белешке, задаци, подаци о пчелињаку, фенолошка запажања и подсетници остају на телефону. Обавештења о подсетницима можете искључити у подешавањима система Android. Ручним извозом настаје нешифрована JSON датотека. Чувајте је на безбедном месту. Локалним подацима и копијама на одабраном одредишту управљате сами. Брисање на серверу их не уклања.</p>
+</section>
+<section>
+<h2>Регистрација и заштита од злоупотребе</h2>
+<p>Када има интернет везу, апликација аутоматски региструје инсталацију на нашем серверу. Шаље јавни кључ, доказ о поседовању кључа и техничке идентификаторе. Ако регистрација не успе, апликација може поново да је затражи.</p>
+<p>Google Play Integrity проверава апликацију, уређај и лиценцу. Google обрађује податке о захтеву, пакету, верзији, сертификату, лиценци и интегритету уређаја. Наш сервер проверава резултат ради спречавања злоупотребе.</p>
+</section>
+<section>
+<h2>Пробни приступ библиотеци</h2>
+<p>За једнократну пробу апликација шаље отисак изведен из ознаке ANDROID_ID и назива пакета. Сервер помоћу тајног кључа изводи ознаку профила и чува је уз везу са инсталацијом и време активације. Тако можемо да препознамо исти Android профил.</p>
+<p>Проба почиње првом успешном активацијом новог механизма на серверу. Раније време без приступа се не одузима. Поновна инсталација на истом профилу обично задржава првобитни рок. Фабричко ресетовање или други телефон могу променити ознаку. Телефон чува потписану дозволу и заштићени запис времена за читање без интернета. После поновног покретања може затребати веза ради провере времена.</p>
+</section>
+<section>
+<h2>Куповина и обнова PRO приступа</h2>
+<p>За куповину или обнову приступа можете да се пријавите преко Google налога. Наш сервер проверава Google токен идентитета. Он може садржати име, адресу е-поште и URL слике профила. Та поља обрађујемо у меморији само током захтева. Чувамо изведену ознаку налога, која се може повезати са инсталацијом и пре завршетка куповине.</p>
+<p>Google Play добија прикривену ознаку налога ради повезивања куповине и спречавања превара. Google Play обрађује плаћање. Ми не добијамо број картице. Апликација аутоматски проверава постојеће куповине. Наш сервер шаље Google Play продавници токен куповине ради потврде и периодичне провере претплате, а при потврди и ознаку производа.</p>
+<p>Чувамо производ, потврду куповине, статус, рок, везу са уређајем и историју провера. Токен за периодичне провере чувамо шифровано. Истек бесплатне пробе не утиче на плаћена права. Када је потврда куповине коначно евидентирана или одбијена, сервер уклања шифровану копију токена из записа о потврђивању. Засебна шифрована копија за периодичне провере претплате може остати и када су провере обустављене.</p>
+</section>
+<section>
+<h2>Безбедност и примаоци</h2>
+<p>Апликација се повезује са сервером преко HTTPS везе. Број захтева ограничавамо помоћу IP адресе или IPv6 префикса и проверених идентификатора у меморији. За заштиту услуге и откривање грешака бележимо врсту захтева, време, трајање, статус, техничку ознаку и код грешке. При ограничавању броја захтева сервер рачуна захтеве у последњих 60 секунди. Неактивне ознаке уклања из меморије при наредном чишћењу. Ово време не одређује колико дуго чувамо дневнике.</p>
+</section>
+<section>
+<h2>Ко учествује у обради</h2>
+<p>DigitalOcean обезбеђује сервер за апликацију, базу и серверску копију. Google пружа услуге пријаве, Play Integrity, куповине и провере претплата. Google обрађује и преписку у сандучету подршке преко услуге Gmail.</p>
+<p>GitHub Pages приказује ову страницу и при отварању прима вашу IP адресу и податке прегледача. Издавач може користити ChatGPT компаније OpenAI за преглед релевантних порука подршке и припрему одговора. Тада се садржај поруке и подаци пошиљаоца могу обрађивати и у тој услузи.</p>
+<p>Обрада је могућа и изван ваше државе. Не продајемо податке и не шаљемо их оглашивачима. Спољни сајт на ChatGPT Sites, повезан са екрана грешке старе тестне верзије 1.0.3, при посети може примити IP адресу и податке прегледача.</p>
+</section>
+<section>
+<h2>Чување података</h2>
+<p>Истек пробних 14 дана не брише евиденцију о додели. Ознаку профила и време активације чувамо ради спречавања поновне доделе. Регистрација и веза са налогом могу остати и када одустанете од куповине. Евиденција провера претплате остаје повезана са куповином. Ти записи се не бришу аутоматски истеком права или уклањањем апликације.</p>
+<p>Једнократна провера регистрације подразумевано важи 60 секунди. Сервер уклања искоришћени запис. Истек неискоришћене провере не значи да је запис одмах уклоњен.</p>
+<p>Сервер апликације и база тренутно чувају по највише три датотеке дневника са ограничењем од 10 MB по датотеци. Време чувања зависи од обима записа. Ово ограничење не покрива све мрежне записе и резервне копије. Шифроване резервне копије базе на серверу и на засебној радној станици служе за опоравак услуге. Могу садржати раније стање података. Измена података на серверу не ажурира већ направљене копије.</p>
+<p>Нема потврђеног крајњег рока брисања регистрација, евиденције пробе, записа о куповини и проверама, мрежних дневника, резервних копија и преписке подршке. Без посебног поступка брисања ови подаци могу остати сачувани неограничено дуго. Код решавања захтева потребно је утврдити шта је још неопходно за заштиту плаћених права, спречавање злоупотребе или решавање спора.</p>
+</section>
+<section>
+<h2>Контакт и права</h2>
+<p>Ради приступа подацима, исправке или других питања о приватности пишите на <a href="mailto:gorbashell@gmail.com?subject=P%C4%8Delarski%20kalendar%20%C2%B7%20%D0%9F%D0%BE%D0%BB%D0%B8%D1%82%D0%B8%D0%BA%D0%B0%20%D0%BF%D1%80%D0%B8%D0%B2%D0%B0%D1%82%D0%BD%D0%BE%D1%81%D1%82%D0%B8">gorbashell@gmail.com</a>. За обраду захтева користимо адресу пошиљаоца и садржај поруке. У складу са важећим прописима можете се обратити надлежном органу за заштиту података. Одговор на захтев треба да садржи рок обраде, које податке уклањамо и колико дуго и из ког разлога задржавамо евентуалне изузетке.</p>
+</section><footer>
+<a rel="noreferrer" href="https://play.google.com/store/account/subscriptions">Управљање претплатом</a>
+<a rel="noreferrer" href="https://policies.google.com/privacy?hl=sr">Google политика приватности</a>
+<a href="#sr-Cyrl">Назад на врх ↑</a></footer></article>
+<article id="en" lang="en">
+<h1>Privacy policy</h1>
+<p class="meta">1.0.16 · 22 December 2026</p>
+<a class="to-delete" href="#delete-en"><span>Delete your account and data</span><span aria-hidden="true">↓</span></a>
+<p class="lead">gorbashell publishes Pčelarski kalendar. You can use the basic calendar and try the library without creating an app account. The 14-day trial requires no payment details and never starts a paid subscription. You can choose to subscribe when the trial ends.</p>
+<section class="request" tabindex="-1" id="delete-en">
+<p class="app-id"><strong>Pčelarski kalendar</strong> · gorbashell</p>
+<h2>Delete your account and data</h2>
+<p class="mail-hint">Choose one of the two buttons to draft an email. Review the text and send it yourself from your email app.</p>
+<div class="mail-actions">
+<a class="request-mail" href="mailto:gorbashell@gmail.com?subject=P%C4%8Delarski%20kalendar%20%C2%B7%20Delete%20your%20account%20and%20data&amp;body=Please%20delete%20my%20P%C4%8Delarski%20kalendar%20account%20and%20its%20associated%20data.">Account and associated data</a>
+<a class="request-mail" href="mailto:gorbashell@gmail.com?subject=P%C4%8Delarski%20kalendar%20%C2%B7%20Delete%20your%20account%20and%20data%20%C2%B7%20Data%20without%20an%20account&amp;body=Please%20review%20my%20request%20to%20delete%20registration%20and%20trial%20data%20for%20P%C4%8Delarski%20kalendar.%20I%20used%20the%20app%20without%20an%20account.">Data without an account</a>
+</div>
+<p>If the button does not work, email <span class="mailbox" dir="ltr">gorbashell@gmail.com</span>. Include the app name and what you want deleted. You can write to us after uninstalling the app. You do not need to reinstall it or make a purchase.</p>
+<p class="warning">Do not send passwords, sign-in codes, tokens, keys, identity documents, card numbers, receipts or backups.</p>
+<p>The publisher reviews requests. Before deleting data we need to establish that it belongs to you. Your email address alone is insufficient. If you only used the trial, your email address does not identify your Android profile and we may be unable to locate the record. Sending an email does not automatically delete data.</p>
+<p>You can request removal of your account link, registration and associated server records. Removing the link may affect your ability to restore PRO. We may keep some records for the reasons described under Retention. Deleting your app account leaves your Google Account and subscription in place.</p>
+<a class="play-subscription" rel="noreferrer" href="https://play.google.com/store/account/subscriptions">Manage subscription · Google Play</a>
+</section>
+<section>
+<h2>Data on your phone</h2>
+<p>Notes, tasks, apiary records, seasonal observations and reminders stay on your phone. You can disable reminder notifications in Android settings. A manual export creates an unencrypted JSON file. Keep it safe. You control local data and copies at the destination you choose. Deletion on our server does not remove them.</p>
+</section>
+<section>
+<h2>Registration and abuse prevention</h2>
+<p>When online, the app automatically registers the installation with our server. It sends a public key, proof of possession and technical identifiers. The app may retry registration if it fails.</p>
+<p>Google Play Integrity checks the app, device and licence. Google processes request information, package name, version, certificate, licence status and device integrity signals. Our server checks the result to prevent abuse.</p>
+</section>
+<section>
+<h2>Library trial</h2>
+<p>For the one-time trial, the app sends a fingerprint derived from ANDROID_ID and the package name. The server uses a secret key to derive a profile identifier. We store that identifier, its link to the installation and the activation time so that we can recognise the same Android profile.</p>
+<p>The trial starts with the first successful server activation under the new system. Earlier time without access does not count. Reinstalling on the same profile normally preserves the original expiry date. A factory reset or a new phone may change the identifier. Your phone stores a signed grant and a protected time record for offline reading. After restarting, you may need to reconnect to verify the time.</p>
+</section>
+<section>
+<h2>Purchasing and restoring PRO</h2>
+<p>You can sign in with Google to buy or restore PRO. Our server checks a Google identity token that may include your name, email address and profile picture URL. We process those fields in memory only for the duration of the request. We retain a derived account identifier that may be linked to the installation before a purchase is completed.</p>
+<p>Google Play receives an obfuscated account identifier to link the purchase and prevent fraud. Google Play handles payment. We do not receive your card number. The app automatically checks existing purchases. Our server sends the purchase token to Google Play to acknowledge the purchase and periodically verify the subscription. Acknowledgement also includes the product identifier.</p>
+<p>We keep the product, acknowledgement, status, expiry, device link and verification history. We encrypt the token stored for periodic checks. Trial expiry does not affect paid access. When the server finishes recording or rejecting a purchase acknowledgement, it removes the encrypted token from the acknowledgement record. A separate encrypted copy used for periodic subscription checks can remain after those checks stop.</p>
+</section>
+<section>
+<h2>Security and recipients</h2>
+<p>The app connects to our server over HTTPS. To limit requests, we use an IP address or IPv6 prefix and verified identifiers in memory. To protect the service and diagnose problems, we log the request type, time, duration, status, technical identifier and error code. To limit traffic, the server counts requests made over the past 60 seconds. It clears inactive identifiers from memory at the next cleanup. This interval does not determine how long we keep logs.</p>
+</section>
+<section>
+<h2>Who handles your information</h2>
+<p>DigitalOcean hosts our app server, database and server backup. Google provides sign-in, Play Integrity, purchases and subscription checks. Google also processes support correspondence through Gmail.</p>
+<p>GitHub Pages hosts this page and receives your IP address and browser information when you open it. The publisher may use OpenAI’s ChatGPT to review relevant support emails and prepare replies. In that case the service may process the content of your message and sender details.</p>
+<p>Processing may occur outside your country. We do not sell your information or send it to advertisers. If you follow an external link from the error screen of test version 1.0.3, the destination on ChatGPT Sites may receive your IP address and browser information.</p>
+</section>
+<section>
+<h2>Retention</h2>
+<p>We keep the profile identifier and activation time after the 14-day trial ends to prevent repeat trials. Registration and account links can remain even if you abandon checkout. Subscription checks remain linked to the purchase. Expiry or uninstalling the app does not automatically erase these records.</p>
+<p>A one-time registration challenge is valid for 60 seconds by default. The server removes the record when used. An unused record may remain after expiry.</p>
+<p>The app server and the database currently each keep up to three log files, with a limit of 10 MB per file. Retention time depends on log volume. These limits do not cover all network logs or backups. We keep encrypted database backups on the server and a separate workstation for service recovery. Backups may contain earlier versions of your data. Changes on the server do not update existing backups.</p>
+<p>We have no confirmed maximum retention period for registrations, trial records, purchases and verification histories, network logs, backups or support correspondence. Without a separate deletion process, these records may be retained indefinitely. When handling a request we need to determine which records are still needed to protect paid access, prevent abuse or resolve a dispute.</p>
+</section>
+<section>
+<h2>Contact and rights</h2>
+<p>For access, corrections or other privacy questions, email <a href="mailto:gorbashell@gmail.com?subject=P%C4%8Delarski%20kalendar%20%C2%B7%20Privacy%20policy">gorbashell@gmail.com</a>. We use your email address and the contents of your message to handle the request. You may contact the competent data protection authority under applicable law. The reply to your request should explain when we expect to complete it, what we will remove and how long and why we will retain any exceptions.</p>
+</section><footer>
+<a rel="noreferrer" href="https://play.google.com/store/account/subscriptions">Manage subscription</a>
+<a rel="noreferrer" href="https://policies.google.com/privacy?hl=en">Google privacy policy</a>
+<a href="#en">Back to top ↑</a></footer></article>
+<article id="de" lang="de">
+<h1>Datenschutzerklärung</h1>
+<p class="meta">1.0.16 · 22. Dezember 2026</p>
+<a class="to-delete" href="#delete-de"><span>Konto und Daten löschen</span><span aria-hidden="true">↓</span></a>
+<p class="lead">gorbashell veröffentlicht die App Pčelarski kalendar. Sie können den Basiskalender und den Probezugang zur Bibliothek ohne App-Konto nutzen. Die 14-tägige Probezeit erfordert keine Zahlungsdaten und geht nicht automatisch in ein Abonnement über. Nach Ablauf können Sie ein Abonnement abschließen.</p>
+<section class="request" tabindex="-1" id="delete-de">
+<p class="app-id"><strong>Pčelarski kalendar</strong> · gorbashell</p>
+<h2>Konto und Daten löschen</h2>
+<p class="mail-hint">Über die beiden Schaltflächen können Sie eine E-Mail vorbereiten. Wählen Sie eine aus, prüfen Sie den Text und senden Sie die Nachricht selbst in Ihrer E-Mail-App.</p>
+<div class="mail-actions">
+<a class="request-mail" href="mailto:gorbashell@gmail.com?subject=P%C4%8Delarski%20kalendar%20%C2%B7%20Konto%20und%20Daten%20l%C3%B6schen&amp;body=Bitte%20l%C3%B6schen%20Sie%20mein%20Konto%20bei%20P%C4%8Delarski%20kalendar%20und%20die%20damit%20verbundenen%20Daten.">Konto und zugehörige Daten</a>
+<a class="request-mail" href="mailto:gorbashell@gmail.com?subject=P%C4%8Delarski%20kalendar%20%C2%B7%20Konto%20und%20Daten%20l%C3%B6schen%20%C2%B7%20Daten%20ohne%20Konto&amp;body=Bitte%20pr%C3%BCfen%20Sie%20meinen%20Antrag%20auf%20L%C3%B6schung%20der%20Registrierungs-%20und%20Testdaten%20von%20P%C4%8Delarski%20kalendar.%20Ich%20habe%20die%20App%20ohne%20Konto%20genutzt.">Daten ohne Konto</a>
+</div>
+<p>Falls die Schaltfläche nicht funktioniert, schreiben Sie an <span class="mailbox" dir="ltr">gorbashell@gmail.com</span>. Nennen Sie die App und die Daten, die Sie löschen lassen möchten. Das geht auch nach der Deinstallation. Eine erneute Installation oder ein Kauf ist dafür nicht erforderlich.</p>
+<p class="warning">Senden Sie keine Passwörter, Anmeldecodes, Token, Schlüssel, Ausweisdokumente, Kartennummern, Belege oder Sicherungskopien.</p>
+<p>Der Herausgeber prüft Ihren Antrag. Vor einer Löschung müssen wir die Daten zuverlässig Ihrer Person zuordnen können. Die Absenderadresse allein reicht dafür nicht aus. Beim Probezugang allein können wir Ihr Android-Profil nicht an Ihrer E-Mail-Adresse erkennen. Unter Umständen lässt sich der Eintrag dann nicht finden. Die E-Mail löst keine automatische Löschung aus.</p>
+<p>Ihr Antrag kann die Kontoverknüpfung, die Registrierung und die zugehörigen Servereinträge umfassen. Das Entfernen der Verknüpfung kann die Wiederherstellung von PRO erschweren. Die Gründe für eine weitere Speicherung einzelner Einträge finden Sie unter „Aufbewahrung“. Die Löschung des App-Kontos hat keine Auswirkungen auf Ihr Google-Konto oder Ihr Abonnement.</p>
+<a class="play-subscription" rel="noreferrer" href="https://play.google.com/store/account/subscriptions">Abonnement verwalten · Google Play</a>
+</section>
+<section>
+<h2>Daten auf dem Smartphone</h2>
+<p>Notizen, Aufgaben, Angaben zum Bienenstand, phänologische Beobachtungen und Erinnerungen bleiben auf Ihrem Smartphone. Benachrichtigungen für Erinnerungen können Sie in den Android-Einstellungen deaktivieren. Beim manuellen Export entsteht eine unverschlüsselte JSON-Datei. Bewahren Sie diese sicher auf. Lokale Daten und Kopien am gewählten Speicherort verwalten Sie selbst. Bei einer Löschung auf unserem Server bleiben sie erhalten.</p>
+</section>
+<section>
+<h2>Registrierung und Schutz vor Missbrauch</h2>
+<p>Bei bestehender Internetverbindung registriert die App die Installation automatisch auf unserem Server. Sie übermittelt einen öffentlichen Schlüssel, einen Nachweis über den Besitz des zugehörigen Schlüssels und technische Kennungen. Schlägt die Registrierung fehl, kann die App sie erneut anfordern.</p>
+<p>Google Play Integrity prüft die App, das Gerät und die Lizenz. Google verarbeitet Angaben zur Anfrage, den Paketnamen, die Version, das Zertifikat, den Lizenzstatus und Signale zur Geräteintegrität. Unser Server prüft das Ergebnis zum Schutz vor Missbrauch.</p>
+</section>
+<section>
+<h2>Probezugang zur Bibliothek</h2>
+<p>Für den einmaligen Probezugang sendet die App einen aus ANDROID_ID und dem Paketnamen berechneten Prüfwert. Unser Server leitet daraus mithilfe eines geheimen Schlüssels eine Profilkennung ab. Wir speichern die Kennung, ihre Verknüpfung mit der Installation und den Aktivierungszeitpunkt, um dasselbe Android-Profil wiederzuerkennen.</p>
+<p>Die Probezeit beginnt mit der ersten erfolgreichen Aktivierung auf dem Server nach dem neuen Verfahren. Frühere Zeiten ohne Zugang werden nicht angerechnet. Eine Neuinstallation im selben Profil ändert den ursprünglichen Ablaufzeitpunkt normalerweise nicht. Ein Zurücksetzen auf die Werkseinstellungen oder ein neues Smartphone kann die Kennung ändern. Für das Lesen ohne Internet speichert Ihr Gerät eine signierte Zugangsberechtigung und einen geschützten Zeiteintrag. Nach einem Neustart ist zur Zeitprüfung eventuell eine Internetverbindung erforderlich.</p>
+</section>
+<section>
+<h2>PRO kaufen und wiederherstellen</h2>
+<p>Für den Kauf oder die Wiederherstellung von PRO können Sie sich über Google anmelden. Unser Server prüft ein Google-ID-Token, das Ihren Namen, Ihre E-Mail-Adresse und die URL Ihres Profilbildes enthalten kann. Diese Angaben verarbeiten wir nur während der Anfrage im Arbeitsspeicher. Wir speichern eine abgeleitete Kontokennung, die bereits vor Abschluss eines Kaufs mit der Installation verknüpft werden kann.</p>
+<p>Google Play erhält eine verschleierte Kontokennung, um den Kauf zuzuordnen und Betrug zu verhindern. Google Play wickelt die Zahlung ab. Wir erhalten keine Kartennummer. Die App prüft bestehende Käufe automatisch. Unser Server sendet das Kauf-Token zur Bestätigung des Kaufs und zur regelmäßigen Prüfung des Abonnements an Google Play. Bei der Bestätigung übermittelt er auch die Produktkennung.</p>
+<p>Wir speichern Produkt, Kaufbestätigung, Status, Ablaufzeitpunkt, Gerätezuordnung und Prüfverlauf. Das Token für regelmäßige Prüfungen wird verschlüsselt gespeichert. Der Ablauf der Probezeit berührt bezahlte Zugangsrechte nicht. Sobald der Server die Kaufbestätigung endgültig erfasst oder abgelehnt hat, entfernt er das verschlüsselte Token aus dem Bestätigungseintrag. Eine gesonderte verschlüsselte Kopie für regelmäßige Abonnementprüfungen kann auch nach deren Ende erhalten bleiben.</p>
+</section>
+<section>
+<h2>Sicherheit und Empfänger</h2>
+<p>Die App verbindet sich über HTTPS mit unserem Server. Um Anfragen zu begrenzen, verarbeiten wir eine IP-Adresse oder ein IPv6-Präfix und geprüfte Kennungen im Arbeitsspeicher. Zum Schutz des Dienstes und zur Fehlerdiagnose protokollieren wir Art, Zeitpunkt, Dauer, Status, technische Kennung und Fehlercode der Anfrage. Zur Begrenzung des Datenverkehrs zählt der Server die Anfragen der letzten 60 Sekunden. Inaktive Kennungen entfernt er bei der nächsten Bereinigung aus dem Arbeitsspeicher. Für die Aufbewahrung von Protokollen gelten andere Kriterien.</p>
+</section>
+<section>
+<h2>Wer Ihre Daten verarbeitet</h2>
+<p>DigitalOcean hostet unseren App-Server, die Datenbank und die serverseitige Sicherung. Google stellt die Anmeldung, Play Integrity, Käufe und Abonnementprüfungen bereit. Über Gmail verarbeitet Google auch die Korrespondenz mit dem Support.</p>
+<p>GitHub Pages stellt diese Seite bereit und erhält beim Aufruf Ihre IP-Adresse und Browserdaten. Der Herausgeber kann ChatGPT von OpenAI verwenden, um relevante Supportnachrichten zu prüfen und Antworten vorzubereiten. Dabei kann der Dienst Nachrichteninhalte und Absenderdaten verarbeiten.</p>
+<p>Die Verarbeitung kann auch außerhalb Ihres Landes erfolgen. Wir verkaufen Ihre Daten nicht und geben sie nicht an Werbetreibende weiter. Wenn Sie einem externen Link auf der Fehlerseite der Testversion 1.0.3 folgen, kann die Zielseite bei ChatGPT Sites Ihre IP-Adresse und Browserdaten erhalten.</p>
+</section>
+<section>
+<h2>Aufbewahrung</h2>
+<p>Wir speichern die Profilkennung und den Aktivierungszeitpunkt auch nach Ende der 14-tägigen Probezeit, um eine erneute Gewährung zu verhindern. Die Registrierung und die Kontoverknüpfung können auch nach einem abgebrochenen Kauf erhalten bleiben. Die Prüfungen des Abonnements bleiben mit dem Kauf verknüpft. Der Ablauf einer Berechtigung oder die Deinstallation der App löscht diese Einträge nicht automatisch.</p>
+<p>Eine einmalige Registrierungsanfrage ist standardmäßig 60 Sekunden gültig. Der Server entfernt den Eintrag nach erfolgreicher Verwendung. Ein ungenutzter Eintrag kann nach Ablauf bestehen bleiben.</p>
+<p>Der App-Server und die Datenbank speichern derzeit jeweils bis zu drei Protokolldateien mit höchstens 10 MB pro Datei. Die Aufbewahrungsdauer hängt vom Datenaufkommen ab. Diese Grenzen gelten nicht für sämtliche Netzwerkprotokolle und Sicherungskopien. Zur Wiederherstellung des Dienstes speichern wir verschlüsselte Sicherungskopien der Datenbank auf dem Server und einem separaten Arbeitsrechner. Diese Kopien können frühere Datenstände enthalten. Änderungen auf dem Server wirken sich nicht auf bestehende Sicherungskopien aus.</p>
+<p>Für Registrierungen, Probezugänge, Käufe und Prüfverläufe, Netzwerkprotokolle, Sicherungskopien sowie Supportnachrichten ist keine maximale Aufbewahrungsdauer bestätigt. Ohne gesonderte Löschung können diese Daten auf unbestimmte Zeit gespeichert bleiben. Bei einem Löschantrag prüfen wir, welche Daten zum Schutz bezahlter Zugänge, zur Missbrauchsverhinderung oder zur Klärung eines Streitfalls noch erforderlich sind.</p>
+</section>
+<section>
+<h2>Kontakt und Rechte</h2>
+<p>Für Auskunft, Berichtigung oder weitere Datenschutzfragen schreiben Sie an <a href="mailto:gorbashell@gmail.com?subject=P%C4%8Delarski%20kalendar%20%C2%B7%20Datenschutzerkl%C3%A4rung">gorbashell@gmail.com</a>. Zur Bearbeitung verwenden wir Ihre E-Mail-Adresse und den Inhalt Ihrer Nachricht. Nach geltendem Recht können Sie sich an die zuständige Datenschutzbehörde wenden. Die Antwort auf Ihren Antrag sollte die Bearbeitungsfrist nennen und erläutern, welche Daten wir löschen und wie lange und aus welchen Gründen wir einzelne Angaben aufbewahren.</p>
+</section><footer>
+<a rel="noreferrer" href="https://play.google.com/store/account/subscriptions">Abonnement verwalten</a>
+<a rel="noreferrer" href="https://policies.google.com/privacy?hl=de">Datenschutzerklärung von Google</a>
+<a href="#de">Nach oben ↑</a></footer></article>
+<article id="ru" lang="ru">
+<h1>Политика конфиденциальности</h1>
+<p class="meta">1.0.16 · 22 декабря 2026 г.</p>
+<a class="to-delete" href="#delete-ru"><span>Удаление учётной записи и данных</span><span aria-hidden="true">↓</span></a>
+<p class="lead">Издатель приложения Pčelarski kalendar — gorbashell. Базовым календарём и пробным доступом к библиотеке можно пользоваться без создания учётной записи приложения. Пробный период длится 14 дней, не требует платёжных данных и не переходит автоматически в платную подписку. По окончании пробного периода вы сами решаете, оформлять ли подписку.</p>
+<section class="request" tabindex="-1" id="delete-ru">
+<p class="app-id"><strong>Pčelarski kalendar</strong> · gorbashell</p>
+<h2>Удаление учётной записи и данных</h2>
+<p class="mail-hint">Выберите одну из двух кнопок, чтобы подготовить письмо. Проверьте текст и отправьте его самостоятельно в почтовом приложении.</p>
+<div class="mail-actions">
+<a class="request-mail" href="mailto:gorbashell@gmail.com?subject=P%C4%8Delarski%20kalendar%20%C2%B7%20%D0%A3%D0%B4%D0%B0%D0%BB%D0%B5%D0%BD%D0%B8%D0%B5%20%D1%83%D1%87%D1%91%D1%82%D0%BD%D0%BE%D0%B9%20%D0%B7%D0%B0%D0%BF%D0%B8%D1%81%D0%B8%20%D0%B8%20%D0%B4%D0%B0%D0%BD%D0%BD%D1%8B%D1%85&amp;body=%D0%9F%D1%80%D0%BE%D1%88%D1%83%20%D1%83%D0%B4%D0%B0%D0%BB%D0%B8%D1%82%D1%8C%20%D0%BC%D0%BE%D1%8E%20%D1%83%D1%87%D1%91%D1%82%D0%BD%D1%83%D1%8E%20%D0%B7%D0%B0%D0%BF%D0%B8%D1%81%D1%8C%20%D0%B2%20%D0%BF%D1%80%D0%B8%D0%BB%D0%BE%D0%B6%D0%B5%D0%BD%D0%B8%D0%B8%20P%C4%8Delarski%20kalendar%20%D0%B8%20%D1%81%D0%B2%D1%8F%D0%B7%D0%B0%D0%BD%D0%BD%D1%8B%D0%B5%20%D1%81%20%D0%BD%D0%B5%D0%B9%20%D0%B4%D0%B0%D0%BD%D0%BD%D1%8B%D0%B5.">Учётная запись и связанные данные</a>
+<a class="request-mail" href="mailto:gorbashell@gmail.com?subject=P%C4%8Delarski%20kalendar%20%C2%B7%20%D0%A3%D0%B4%D0%B0%D0%BB%D0%B5%D0%BD%D0%B8%D0%B5%20%D1%83%D1%87%D1%91%D1%82%D0%BD%D0%BE%D0%B9%20%D0%B7%D0%B0%D0%BF%D0%B8%D1%81%D0%B8%20%D0%B8%20%D0%B4%D0%B0%D0%BD%D0%BD%D1%8B%D1%85%20%C2%B7%20%D0%94%D0%B0%D0%BD%D0%BD%D1%8B%D0%B5%20%D0%B1%D0%B5%D0%B7%20%D1%83%D1%87%D1%91%D1%82%D0%BD%D0%BE%D0%B9%20%D0%B7%D0%B0%D0%BF%D0%B8%D1%81%D0%B8&amp;body=%D0%9F%D1%80%D0%BE%D1%88%D1%83%20%D1%80%D0%B0%D1%81%D1%81%D0%BC%D0%BE%D1%82%D1%80%D0%B5%D1%82%D1%8C%20%D0%B7%D0%B0%D0%BF%D1%80%D0%BE%D1%81%20%D0%BD%D0%B0%20%D1%83%D0%B4%D0%B0%D0%BB%D0%B5%D0%BD%D0%B8%D0%B5%20%D0%B4%D0%B0%D0%BD%D0%BD%D1%8B%D1%85%20%D0%BE%20%D1%80%D0%B5%D0%B3%D0%B8%D1%81%D1%82%D1%80%D0%B0%D1%86%D0%B8%D0%B8%20%D0%B8%20%D0%BF%D1%80%D0%BE%D0%B1%D0%BD%D0%BE%D0%BC%20%D0%B4%D0%BE%D1%81%D1%82%D1%83%D0%BF%D0%B5%20%D0%B2%20%D0%BF%D1%80%D0%B8%D0%BB%D0%BE%D0%B6%D0%B5%D0%BD%D0%B8%D0%B8%20P%C4%8Delarski%20kalendar.%20%D0%A3%D1%87%D1%91%D1%82%D0%BD%D0%BE%D0%B9%20%D0%B7%D0%B0%D0%BF%D0%B8%D1%81%D0%B8%20%D0%B2%20%D0%BF%D1%80%D0%B8%D0%BB%D0%BE%D0%B6%D0%B5%D0%BD%D0%B8%D0%B8%20%D1%83%20%D0%BC%D0%B5%D0%BD%D1%8F%20%D0%BD%D0%B5%D1%82.">Данные без учётной записи</a>
+</div>
+<p>Если кнопка не работает, напишите на <span class="mailbox" dir="ltr">gorbashell@gmail.com</span>. Укажите название приложения и какие данные хотите удалить. Написать можно и после удаления приложения. Заново устанавливать его или совершать покупку не требуется.</p>
+<p class="warning">Не отправляйте пароли, коды входа, токены, ключи, удостоверения личности, номера карт, чеки или резервные копии.</p>
+<p>Запрос рассматривает издатель. Перед удалением необходимо убедиться, что данные принадлежат вам. Одного адреса отправителя недостаточно. Если вы пользовались только пробным доступом, по адресу электронной почты нельзя определить профиль Android и мы можем не найти соответствующую запись. При отправке письма данные автоматически не удаляются.</p>
+<p>Запрос может касаться связи с учётной записью, регистрации и связанных записей на сервере. Удаление связи может затруднить восстановление PRO. Причины сохранения отдельных записей приведены в разделе «Хранение данных». Удаление учётной записи в приложении не удаляет аккаунт Google и не отменяет подписку.</p>
+<a class="play-subscription" rel="noreferrer" href="https://play.google.com/store/account/subscriptions">Управление подпиской · Google Play</a>
+</section>
+<section>
+<h2>Данные на телефоне</h2>
+<p>Заметки, задачи, записи о пасеке, фенологические наблюдения и напоминания остаются на телефоне. Уведомления о напоминаниях можно отключить в настройках Android. При ручном экспорте создаётся незашифрованный файл JSON. Храните его в безопасном месте. Локальными данными и копиями в выбранном хранилище вы управляете сами. Удаление данных на сервере их не затрагивает.</p>
+</section>
+<section>
+<h2>Регистрация и защита от злоупотреблений</h2>
+<p>При подключении к интернету приложение автоматически регистрирует установку на нашем сервере. Оно передаёт открытый ключ, доказательство владения соответствующим ключом и технические идентификаторы. Если регистрация не удалась, приложение может повторить запрос.</p>
+<p>Google Play Integrity проверяет приложение, устройство и лицензию. Google обрабатывает сведения о запросе, названии пакета, версии, сертификате и состоянии лицензии, а также сигналы целостности устройства. Наш сервер проверяет результат для защиты от злоупотреблений.</p>
+</section>
+<section>
+<h2>Пробный доступ к библиотеке</h2>
+<p>Для однократного пробного доступа приложение отправляет цифровой отпечаток, вычисленный из ANDROID_ID и названия пакета. Сервер с помощью секретного ключа получает из него идентификатор профиля. Мы сохраняем этот идентификатор, его связь с установкой и время активации, чтобы распознавать тот же профиль Android.</p>
+<p>Пробный период начинается с первой успешной активации на сервере по новым правилам. Предшествующее время без доступа не учитывается. Повторная установка в том же профиле обычно сохраняет прежнюю дату окончания. Сброс к заводским настройкам или смена телефона могут изменить идентификатор. Для чтения без интернета телефон хранит подписанное разрешение и защищённую запись времени. После перезагрузки для проверки времени может потребоваться подключение к интернету.</p>
+</section>
+<section>
+<h2>Покупка и восстановление PRO</h2>
+<p>Чтобы купить или восстановить PRO, можно войти через Google. Наш сервер проверяет токен идентификации Google. Он может содержать ваше имя, адрес электронной почты и URL фотографии профиля. Мы обрабатываем эти поля в памяти только во время запроса. Мы храним производный идентификатор учётной записи, который может быть связан с установкой до завершения покупки.</p>
+<p>Google Play получает замаскированный идентификатор учётной записи для привязки покупки и предотвращения мошенничества. Платёж обрабатывает Google Play. Мы не получаем номер карты. Приложение автоматически проверяет имеющиеся покупки. Наш сервер передаёт токен покупки в Google Play для подтверждения покупки и периодической проверки подписки. При подтверждении также передаётся идентификатор продукта.</p>
+<p>Мы сохраняем сведения о продукте, подтверждение покупки, статус, срок действия, привязку к устройству и историю проверок. Токен для периодических проверок хранится в зашифрованном виде. Окончание пробного периода не влияет на оплаченный доступ. После окончательной регистрации или отклонения подтверждения покупки сервер удаляет зашифрованный токен из записи о подтверждении. Отдельная зашифрованная копия для периодических проверок подписки может остаться и после прекращения проверок.</p>
+</section>
+<section>
+<h2>Безопасность и получатели</h2>
+<p>Приложение подключается к нашему серверу по HTTPS. Для ограничения числа запросов мы обрабатываем в памяти IP-адрес или префикс IPv6 и проверенные идентификаторы. Для защиты сервиса и поиска неисправностей записываем тип запроса, время, длительность, статус, технический идентификатор и код ошибки. Чтобы ограничить нагрузку, сервер подсчитывает запросы за последние 60 секунд. При очередной очистке он удаляет из памяти неактивные идентификаторы. Этот интервал не определяет срок хранения журналов.</p>
+</section>
+<section>
+<h2>Кто обрабатывает данные</h2>
+<p>На платформе DigitalOcean размещены сервер приложения, база данных и серверная резервная копия. Google обеспечивает вход, проверки Play Integrity, покупки и проверку подписок. Google также обрабатывает переписку со службой поддержки через Gmail.</p>
+<p>Эта страница размещена на GitHub Pages. При её открытии сервис получает IP-адрес и сведения о браузере. Издатель может пользоваться ChatGPT компании OpenAI для разбора обращений и подготовки ответов. В этом случае сервис может обрабатывать текст письма и сведения об отправителе.</p>
+<p>Обработка может происходить за пределами вашей страны. Мы не продаём данные и не передаём их рекламодателям. Если вы перейдёте по внешней ссылке на экране ошибки тестовой версии 1.0.3, сайт на платформе ChatGPT Sites может получить IP-адрес и сведения о браузере.</p>
+</section>
+<section>
+<h2>Хранение данных</h2>
+<p>Чтобы исключить повторную активацию, мы сохраняем идентификатор профиля и время активации после окончания 14-дневного пробного периода. Регистрация и привязка к учётной записи могут сохраниться, даже если вы не завершили покупку. Записи о проверках подписки остаются связанными с покупкой. По окончании доступа или при удалении приложения эти записи автоматически не удаляются.</p>
+<p>Одноразовый запрос для регистрации по умолчанию действует 60 секунд. После успешного использования сервер удаляет запись. Неиспользованная запись может остаться и после истечения срока действия.</p>
+<p>Сервер приложения и база данных сейчас хранят до трёх файлов журнала каждый, с ограничением в 10 МБ (10 MB) на файл. Срок хранения зависит от объёма записей. Эти ограничения не распространяются на все сетевые журналы и резервные копии. Для восстановления сервиса мы храним зашифрованные резервные копии базы данных на сервере и отдельном рабочем компьютере. В них могут оставаться прежние версии данных. Изменения на сервере не затрагивают уже созданные копии.</p>
+<p>Для сведений о регистрации, пробном доступе, покупках и проверках, сетевых журналов, резервных копий и переписки с поддержкой предельный срок хранения не подтверждён. Без отдельной процедуры удаления эти данные могут храниться бессрочно. При рассмотрении запроса необходимо определить, какие данные ещё нужны для сохранения оплаченного доступа, предотвращения злоупотреблений или урегулирования спора.</p>
+</section>
+<section>
+<h2>Контакты и права</h2>
+<p>Для доступа к данным, их исправления или других вопросов о конфиденциальности пишите на <a href="mailto:gorbashell@gmail.com?subject=P%C4%8Delarski%20kalendar%20%C2%B7%20%D0%9F%D0%BE%D0%BB%D0%B8%D1%82%D0%B8%D0%BA%D0%B0%20%D0%BA%D0%BE%D0%BD%D1%84%D0%B8%D0%B4%D0%B5%D0%BD%D1%86%D0%B8%D0%B0%D0%BB%D1%8C%D0%BD%D0%BE%D1%81%D1%82%D0%B8">gorbashell@gmail.com</a>. Для обработки запроса мы используем адрес отправителя и содержание сообщения. В соответствии с применимым законодательством вы можете обратиться в уполномоченный орган по защите данных. В ответе на запрос должны быть указаны срок обработки, данные, которые мы удалим, а также причины и сроки хранения тех сведений, которые придётся сохранить.</p>
+</section><footer>
+<a rel="noreferrer" href="https://play.google.com/store/account/subscriptions">Управление подпиской</a>
+<a rel="noreferrer" href="https://policies.google.com/privacy?hl=ru">Политика конфиденциальности Google</a>
+<a href="#ru">В начало ↑</a></footer></article>
+<article id="it" lang="it">
+<h1>Informativa sulla privacy</h1>
+<p class="meta">1.0.16 · 22 dicembre 2026</p>
+<a class="to-delete" href="#delete-it"><span>Eliminazione dell’account e dei dati</span><span aria-hidden="true">↓</span></a>
+<p class="lead">L’app Pčelarski kalendar è pubblicata da gorbashell. Puoi usare il calendario di base e provare la biblioteca senza creare un account nell’app. La prova dura 14 giorni, non richiede dati di pagamento e non si trasforma automaticamente in un abbonamento. Alla scadenza puoi scegliere se abbonarti.</p>
+<section class="request" tabindex="-1" id="delete-it">
+<p class="app-id"><strong>Pčelarski kalendar</strong> · gorbashell</p>
+<h2>Eliminazione dell’account e dei dati</h2>
+<p class="mail-hint">Scegli uno dei due pulsanti per preparare un’email. Controlla il testo e invia il messaggio dalla tua app di posta.</p>
+<div class="mail-actions">
+<a class="request-mail" href="mailto:gorbashell@gmail.com?subject=P%C4%8Delarski%20kalendar%20%C2%B7%20Eliminazione%20dell%E2%80%99account%20e%20dei%20dati&amp;body=Chiedo%20di%20eliminare%20il%20mio%20account%20di%20P%C4%8Delarski%20kalendar%20e%20i%20dati%20associati.">Account e dati associati</a>
+<a class="request-mail" href="mailto:gorbashell@gmail.com?subject=P%C4%8Delarski%20kalendar%20%C2%B7%20Eliminazione%20dell%E2%80%99account%20e%20dei%20dati%20%C2%B7%20Dati%20senza%20account&amp;body=Chiedo%20di%20valutare%20la%20cancellazione%20dei%20miei%20dati%20di%20registrazione%20e%20di%20prova%20per%20P%C4%8Delarski%20kalendar.%20Ho%20usato%20l%E2%80%99app%20senza%20account.">Dati senza account</a>
+</div>
+<p>Se il pulsante non funziona, scrivi a <span class="mailbox" dir="ltr">gorbashell@gmail.com</span>. Indica il nome dell’app e i dati che desideri eliminare. Puoi scriverci anche dopo aver disinstallato l’app. Non occorre reinstallarla né effettuare acquisti.</p>
+<p class="warning">Non inviare password, codici di accesso, token, chiavi, documenti d’identità, numeri di carta, ricevute o copie di backup.</p>
+<p>L’editore esamina la richiesta. Prima della cancellazione dobbiamo verificare che i dati siano tuoi. Il solo indirizzo del mittente non basta. Se hai usato solo la prova, il tuo indirizzo email non identifica il profilo Android e potremmo non riuscire a trovare il record. L’invio del messaggio non cancella automaticamente i dati.</p>
+<p>Puoi chiedere di eliminare il collegamento all’account, la registrazione e i dati associati sul server. La rimozione del collegamento può influire sul ripristino di PRO. I motivi per cui potremmo conservare alcuni dati sono descritti nella sezione «Conservazione». Eliminare l’account dell’app non elimina l’Account Google né annulla l’abbonamento.</p>
+<a class="play-subscription" rel="noreferrer" href="https://play.google.com/store/account/subscriptions">Gestisci abbonamento · Google Play</a>
+</section>
+<section>
+<h2>Dati sul telefono</h2>
+<p>Note, attività, dati dell’apiario, osservazioni fenologiche e promemoria rimangono sul telefono. Puoi disattivare le notifiche dei promemoria nelle impostazioni di Android. L’esportazione manuale genera un file JSON non cifrato. Conservalo in un luogo sicuro. Gestisci tu i dati locali e le copie nella destinazione scelta. L’eliminazione sul server non rimuove queste copie.</p>
+</section>
+<section>
+<h2>Registrazione e prevenzione degli abusi</h2>
+<p>Quando è connessa a Internet, l’app registra automaticamente l’installazione sul nostro server. Invia una chiave pubblica, una prova del possesso della chiave e identificativi tecnici. Se la registrazione non va a buon fine, l’app può riprovare.</p>
+<p>Google Play Integrity verifica l’app, il dispositivo e la licenza. Google tratta le informazioni sulla richiesta, il nome del pacchetto, la versione, il certificato, lo stato della licenza e i segnali di integrità del dispositivo. Il nostro server verifica il risultato per prevenire abusi.</p>
+</section>
+<section>
+<h2>Prova della biblioteca</h2>
+<p>Per concedere una sola prova, l’app invia un’impronta ricavata da ANDROID_ID e dal nome del pacchetto. Il server usa una chiave segreta per ricavarne un identificativo del profilo. Memorizziamo l’identificativo, il collegamento all’installazione e il momento dell’attivazione per riconoscere lo stesso profilo Android.</p>
+<p>La prova inizia alla prima attivazione riuscita sul server con il nuovo sistema. Il tempo precedente senza accesso non viene conteggiato. Di norma, reinstallare l’app sullo stesso profilo non cambia la scadenza iniziale. Il ripristino delle impostazioni di fabbrica o un nuovo telefono possono cambiare l’identificativo. Per la lettura offline, il telefono conserva un’autorizzazione firmata e un riferimento temporale protetto. Dopo il riavvio potrebbe essere necessario riconnettersi per verificare l’ora.</p>
+</section>
+<section>
+<h2>Acquisto e ripristino di PRO</h2>
+<p>Per acquistare o ripristinare PRO puoi accedere con Google. Il nostro server verifica un token di identità Google che può contenere il nome, l’indirizzo email e l’URL della foto del profilo. Trattiamo questi campi in memoria solo per la durata della richiesta. Conserviamo un identificativo derivato dell’account che può essere collegato all’installazione prima del completamento dell’acquisto.</p>
+<p>Google Play riceve un identificativo offuscato dell’account per associare l’acquisto e prevenire frodi. Google Play gestisce il pagamento. Non riceviamo il numero della carta. L’app verifica automaticamente gli acquisti esistenti. Il nostro server invia a Google Play il token di acquisto per confermare l’acquisto e verificare periodicamente l’abbonamento. La conferma include anche l’identificativo del prodotto.</p>
+<p>Conserviamo il prodotto, la conferma d’acquisto, lo stato, la scadenza, il collegamento al dispositivo e la cronologia delle verifiche. Il token per le verifiche periodiche viene conservato in forma cifrata. La scadenza della prova non incide sull’accesso a pagamento. Quando la conferma di un acquisto viene registrata in modo definitivo o respinta, il server rimuove il token cifrato dal relativo record. Una copia cifrata separata, usata per i controlli periodici dell’abbonamento, può rimanere anche quando i controlli sono sospesi.</p>
+</section>
+<section>
+<h2>Sicurezza e destinatari</h2>
+<p>L’app si collega al nostro server tramite HTTPS. Per limitare il numero di richieste usiamo in memoria l’indirizzo IP o il prefisso IPv6 e gli identificativi verificati. Per proteggere il servizio e diagnosticare problemi registriamo il tipo di richiesta, l’ora, la durata, lo stato, l’identificativo tecnico e il codice di errore. Per limitare il traffico, il server conta le richieste degli ultimi 60 secondi. Al successivo ciclo di pulizia rimuove dalla memoria gli identificativi inattivi. Questo intervallo non determina la durata di conservazione dei log.</p>
+</section>
+<section>
+<h2>Chi tratta i dati</h2>
+<p>DigitalOcean ospita il server dell’app, il database e la copia di backup sul server. Google gestisce l’accesso, Play Integrity, gli acquisti e le verifiche degli abbonamenti. Google tratta anche la corrispondenza con l’assistenza tramite Gmail.</p>
+<p>GitHub Pages ospita questa pagina e riceve il tuo indirizzo IP e i dati del browser quando la apri. L’editore può usare ChatGPT di OpenAI per esaminare i messaggi di assistenza pertinenti e preparare le risposte. In tal caso il servizio può trattare il contenuto del messaggio e i dati del mittente.</p>
+<p>Il trattamento può avvenire fuori dal tuo Paese. Non vendiamo i dati né li inviamo agli inserzionisti. Se segui un link esterno nella schermata di errore della versione di prova 1.0.3, il sito di destinazione su ChatGPT Sites può ricevere il tuo indirizzo IP e i dati del browser.</p>
+</section>
+<section>
+<h2>Conservazione</h2>
+<p>Conserviamo l’identificativo del profilo e l’ora di attivazione anche dopo i 14 giorni di prova per evitare nuove attivazioni. La registrazione e il collegamento all’account possono rimanere anche se interrompi l’acquisto. Le verifiche dell’abbonamento restano associate all’acquisto. La scadenza del diritto di accesso o la disinstallazione dell’app non eliminano automaticamente queste informazioni.</p>
+<p>Per impostazione predefinita la richiesta di verifica monouso per la registrazione è valida per 60 secondi. Il server elimina la registrazione della richiesta dopo l’uso. Se rimane inutilizzata, può essere conservata anche dopo la scadenza.</p>
+<p>Il server dell’app e il database conservano attualmente fino a tre file di log ciascuno, con un limite di 10 MB per file. Il tempo di conservazione dipende dal volume dei dati registrati. Questi limiti non coprono tutti i registri di rete o le copie di backup. Per ripristinare il servizio conserviamo copie cifrate della banca dati sul server e su una postazione di lavoro separata. Le copie possono contenere versioni precedenti dei tuoi dati. Le modifiche sul server non aggiornano le copie già create.</p>
+<p>Non è confermato un termine massimo di conservazione per le registrazioni, la prova, gli acquisti e la cronologia delle verifiche, i log di rete, le copie di backup e i messaggi di assistenza. In assenza di una procedura specifica di cancellazione, questi dati possono essere conservati a tempo indeterminato. Quando esaminiamo una richiesta dobbiamo stabilire quali dati servono ancora per tutelare gli accessi a pagamento, prevenire abusi o risolvere controversie.</p>
+</section>
+<section>
+<h2>Contatti e diritti</h2>
+<p>Per accedere ai dati, rettificarli o porre altre domande sulla privacy scrivi a <a href="mailto:gorbashell@gmail.com?subject=P%C4%8Delarski%20kalendar%20%C2%B7%20Informativa%20sulla%20privacy">gorbashell@gmail.com</a>. Per gestire la richiesta usiamo il tuo indirizzo email e il contenuto del messaggio. Puoi rivolgerti all’autorità competente per la protezione dei dati secondo la normativa applicabile. La risposta alla richiesta dovrebbe indicare i tempi di gestione, quali dati elimineremo e per quanto tempo e per quali motivi conserveremo eventuali dati residui.</p>
+</section><footer>
+<a rel="noreferrer" href="https://play.google.com/store/account/subscriptions">Gestisci abbonamento</a>
+<a rel="noreferrer" href="https://policies.google.com/privacy?hl=it">Norme sulla privacy di Google</a>
+<a href="#it">Torna in alto ↑</a></footer></article>
+</main></body></html>
